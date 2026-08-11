@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-head">
+  <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <p class="site-desc">{{ site.description }}</p>
+</header>
+
+<main class="content">
+{{ content }}
+</main>
+
+<footer class="site-foot">
+  <p><a href="https://x.com/Crypt0_Analytic" rel="me">@Crypt0_Analytic</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+title: Crypt0 Analytics
+description: 온체인 데이터를 raw로 검증하는 기록
+url: https://crypt0-analytics.github.io
+baseurl: ""
+lang: ko
+
+# 글 주소는 /ko/ 아래로 고정한다.
+# 나중에 영어판을 넣더라도 기존 링크가 깨지지 않게 하기 위함(en/ 을 나란히 추가하면 됨).
+permalink: /ko/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# 사이트에 렌더링하지 않을 것들(운영 문서)
+exclude:
+  - PUBLISH.md
+  - README.md
+  - tools/
+  - .gitignore

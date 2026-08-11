@@ -1,0 +1,12 @@
+# 로컬 전용 도구 — 검사 패턴에 실명·회사명이 들어가므로 절대 공개 repo에 올리지 않는다.
+tools/
+
+# Jekyll 로컬 빌드 산출물(GitHub Pages는 서버에서 빌드하므로 올릴 필요 없음)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

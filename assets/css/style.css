@@ -1,0 +1,127 @@
+/* Crypt0 Analytics — 읽기 위한 최소 스타일.
+   수치·표가 본문의 주역이므로 장식보다 가독성과 표 처리를 우선한다. */
+
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --line: #e3e3e3;
+  --accent: #0b5fff;
+  --code-bg: #f6f7f9;
+  --table-head: #f6f7f9;
+  --measure: 44rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c;
+    --fg: #e6e6e6;
+    --muted: #9aa0a6;
+    --line: #2c2f36;
+    --accent: #6ea8fe;
+    --code-bg: #1e2127;
+    --table-head: #1e2127;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+               "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.78;
+  word-break: keep-all;      /* 한국어 어절 단위 줄바꿈 */
+  overflow-wrap: break-word;
+}
+
+.site-head, .content, .site-foot { max-width: var(--measure); margin: 0 auto; }
+
+/* 헤더 */
+.site-head { padding: 2.5rem 0 1.75rem; border-bottom: 1px solid var(--line); }
+.site-title {
+  display: inline-block; font-size: 1.35rem; font-weight: 700;
+  letter-spacing: -0.01em; color: var(--fg); text-decoration: none;
+}
+.site-desc { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.94rem; }
+
+.content { padding-top: 2.25rem; }
+
+/* 링크 */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 글 목록 */
+.post-list { list-style: none; padding: 0; margin: 0; }
+.post-list li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+.post-list time { display: block; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.post-list a { font-size: 1.06rem; font-weight: 600; }
+.post-summary { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 0.2rem; }
+.empty { color: var(--muted); }
+
+/* 본문 */
+.post-title { font-size: 1.75rem; line-height: 1.35; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
+.post-meta { color: var(--muted); font-size: 0.88rem; margin: 0 0 2.25rem; font-variant-numeric: tabular-nums; }
+
+.post h2 { font-size: 1.3rem; margin: 2.75rem 0 0.85rem; letter-spacing: -0.01em; }
+.post h3 { font-size: 1.08rem; margin: 2rem 0 0.6rem; }
+.post p  { margin: 0 0 1.15rem; }
+.post ul, .post ol { padding-left: 1.35rem; margin: 0 0 1.15rem; }
+.post li { margin-bottom: 0.35rem; }
+
+.post blockquote {
+  margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 3px solid var(--line); color: var(--muted);
+}
+
+.post img { max-width: 100%; height: auto; }
+
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+
+/* 표 — 검증 글의 본체. 좁은 화면에서 페이지가 아니라 표만 가로 스크롤된다. */
+.post table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0 0 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.post th, .post td {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  word-break: normal;
+}
+.post th { background: var(--table-head); font-weight: 600; white-space: nowrap; }
+
+/* 코드 */
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, "D2Coding", monospace;
+  font-size: 0.86em;
+}
+:not(pre) > code {
+  background: var(--code-bg); padding: 0.12em 0.35em;
+  border-radius: 3px; word-break: break-all;
+}
+pre {
+  background: var(--code-bg); padding: 0.9rem 1rem;
+  border-radius: 5px; overflow-x: auto; line-height: 1.55;
+}
+pre code { background: none; padding: 0; }
+
+/* 푸터 */
+.post-nav { max-width: var(--measure); margin: 3rem auto 0; }
+.site-foot {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem;
+}
+.site-foot p { margin: 0; }
